@@ -1,0 +1,6 @@
+$kind: collection
+name: Product API
+description: Requests for the Express product API in src/server.js
+variables:
+  - key: base_url
+    value: 'http://localhost:5000'

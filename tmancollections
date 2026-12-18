@@ -1,0 +1,74 @@
+[1mdiff --git a/src/server.js b/src/server.js[m
+[1mindex 50032eb..de48dda 100644[m
+[1m--- a/src/server.js[m
+[1m+++ b/src/server.js[m
+[36m@@ -42,7 +42,10 @@[m [mapp.post("/api/products", (req, res) => {[m
+   }[m
+ [m
+   const newProduct = {[m
+[31m-    id: products.length + 1,[m
+[32m+[m[32m    id:[m
+[32m+[m[32m      products.length > 0[m
+[32m+[m[32m        ? Math.max(...products.map((item) => item.id)) + 1[m
+[32m+[m[32m        : 1,[m
+     name,[m
+     price,[m
+     stock,[m
+[36m@@ -53,6 +56,57 @@[m [mapp.post("/api/products", (req, res) => {[m
+   res.status(201).json(newProduct);[m
+ });[m
+ [m
+[32m+[m[32mapp.delete("/api/products/:id", (req, res) => {[m
+[32m+[m[32m  const id = Number(req.params.id);[m
+[32m+[m
+[32m+[m[32m  const product = products.find((item) => item.id === id);[m
+[32m+[m[32m  if (!product) {[m
+[32m+[m[32m    return res.status(404).json({[m
+[32m+[m[32m      message: "Məhsul tapılmadı",[m
+[32m+[m[32m    });[m
+[32m+[m[32m  }[m
+[32m+[m
+[32m+[m[32m  products = products.filter((item) => item.id !== id);[m
+[32m+[m[32m  res.json({[m
+[32m+[m[32m    message: "Məhsul uğurla silindi",[m
+[32m+[m[32m  });[m
+[32m+[m[32m});[m
+[32m+[m
+[32m+[m[32mapp.patch("/api/products/:id", (req, res) => {[m
+[32m+[m[32m  const id = Number(req.params.id);[m
+[32m+[m
+[32m+[m[32m  const product = products.find((item) => item.id === id);[m
+[32m+[m[32m  if (!product) {[m
+[32m+[m[32m    return res.status(404).json({[m
+[32m+[m[32m      message: "Məhsul tapılmadı",[m
+[32m+[m[32m    });[m
+[32m+[m[32m  }[m
+[32m+[m
+[32m+[m[32m  if (req.body.price !== undefined && req.body.price <= 0) {[m
+[32m+[m[32m    return res.status(400).json({[m
+[32m+[m[32m      message: "Price müsbət olmalıdır",[m
+[32m+[m[32m    });[m
+[32m+[m[32m  }[m
+[32m+[m[32m  if (req.body.name !== undefined && !req.body.name.trim()) {[m
+[32m+[m[32m    return res.status(400).json({[m
+[32m+[m[32m      message: "Name boş ola bilməz",[m
+[32m+[m[32m    });[m
+[32m+[m[32m  }[m
+[32m+[m[32m  if ([m
+[32m+[m[32m    req.body.stock !== undefined &&[m
+[32m+[m[32m    (!Number.isInteger(req.body.stock) || req.body.stock < 0)[m
+[32m+[m[32m  ) {[m
+[32m+[m[32m    return res.status(400).json({[m
+[32m+[m[32m      message: "Stock mənfi olmayan tam ədəd olmalıdır",[m
+[32m+[m[32m    });[m
+[32m+[m[32m  }[m
+[32m+[m[32m  Object.assign(product, req.body);[m
+[32m+[m
+[32m+[m[32m  res.json({[m
+[32m+[m[32m    message: "Məhsul uğurla yeniləndi",[m
+[32m+[m[32m    product,[m
+[32m+[m[32m  });[m
+[32m+[m[32m});[m
+ app.listen(PORT, () => {[m
+   console.log(`Server ${PORT} portunda işləyir`);[m
+ });[m
