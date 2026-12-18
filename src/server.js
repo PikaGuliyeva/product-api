@@ -13,6 +13,10 @@ app.use(express.json());
 
 const PORT = process.env.PORT || 5000;
 
+app.get("/api/products", (req, res) => {
+  res.json(products);
+});
+
 app.get("/api/products/:id", (req, res) => {
   const id = Number(req.params.id);
 
